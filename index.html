@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <!-- ==========================================================
-  TRAVEL DASHBOARD TEMPLATE v3.7 (앱형 + 비주얼 히어로)
+  TRAVEL DASHBOARD TEMPLATE v3.9 (앱형 + 비주얼 히어로)
   다음 여행: 아래 trip-data 블록의 TRIP만 수정하세요. 화면 코드는 건드리지 않습니다.
   - 값이 비어 있는 탭(맛집/후보지/간식/마트)은 자동으로 숨겨집니다.
   - 일정 type: meal activity hotel snack move shopping meeting
@@ -231,7 +231,7 @@ const TRIP = {
    "num": "03",
    "iso": "2026-12-26",
    "date": "12월 26일 토요일",
-   "theme": "한파 · 물회와 과학관",
+   "theme": "한파 · 물회와 로봇 뮤지엄",
    "items": [
     {
      "time": "11:00",
@@ -247,9 +247,9 @@ const TRIP = {
      "time": "11:15",
      "at": "11:15",
      "type": "meal",
-     "title": "아점 · 황물회",
-     "desc": "구글 4.8 (332) · 오징어물회·가자미물회 · 셀프바(떡볶이·김밥) · 아이 동반 후기",
-     "map": "황물회 영일대",
+     "title": "아점 · 퐝물회",
+     "desc": "구글 4.8 (332) · 퐝물회 25,000원·오징어물회 23,000원·오징어튀김 · 셀프바 · 주말 대기 후기 → 일찍 도착",
+     "map": "퐝물회 영일대",
      "addr": "경상북도 포항시 북구 해안로 203-1",
      "badges": [
       {
@@ -257,39 +257,36 @@ const TRIP = {
        "x": "아이는 맵지 않은 메뉴"
       }
      ],
-     "cost": "3인 약 6만원(추정)"
+     "cost": "3인 약 7만원(추정)"
     },
     {
-     "time": "12:30",
-     "at": "12:30",
-     "type": "activity",
-     "title": "영일대 해변 · 스페이스워크(선택)",
-     "desc": "바람 없고 눈이 다 녹았을 때만 스페이스워크 · 키 110cm 초과 · 토요일 10~18시",
-     "map": "환호공원 스페이스워크",
-     "addr": "경상북도 포항시 북구 환호공원길 30",
+     "time": "12:20",
+     "at": "12:20",
+     "type": "shopping",
+     "title": "시민제과 · 빵·선물",
+     "desc": "추천: 1949단팥빵 2,300원 · 생크림단팥빵 3,200원 · 1949찹쌀떡(오전 11시 이후 선물세트 후기) · 정구지(부추)빵 · 검정고무신(팥·버터) · 09:00~22:00 (054-243-2330) · 가격은 후기 기준",
+     "map": "포항 시민제과",
+     "addr": "경상북도 포항시 북구 불종로 48",
      "badges": [
       {
-       "t": "free",
-       "x": "무료"
-      },
-      {
        "t": "must",
-       "x": "강풍·눈비 시 통제"
+       "x": "유통기한 확인"
       }
-     ]
+     ],
+     "cost": "약 2만원(추정)"
     },
     {
      "time": "13:30",
      "at": "13:30",
      "type": "activity",
-     "title": "경북교육청과학원 (실내)",
-     "desc": "구글 4.6 (118) · 체험 전시 · 13:30~17:00 · 추운 날 최적",
-     "map": "경상북도교육청과학원",
-     "addr": "경상북도 포항시 북구 우미길 93",
+     "title": "로보라이프뮤지엄 (예약 완료)",
+     "desc": "로봇 전시·체험 · 12:50 빵집에서 출발 · 10~17시",
+     "map": "로보라이프뮤지엄",
+     "addr": "경상북도 포항시 남구 지곡로 39",
      "badges": [
       {
-       "t": "free",
-       "x": "무료"
+       "t": "res",
+       "x": "13:30 예약 완료"
       }
      ]
     },
@@ -305,24 +302,8 @@ const TRIP = {
      "cost": "3인 6~9만원(추정)"
     },
     {
-     "time": "17:20",
-     "at": "17:20",
-     "type": "shopping",
-     "title": "시민제과 · 귀갓길 빵·선물",
-     "desc": "추천: 1949단팥빵 2,300원 · 생크림단팥빵 3,200원 · 1949찹쌀떡(오전 11시 이후 선물세트 후기) · 정구지(부추)빵 · 검정고무신(팥·버터) · 09:00~22:00 (054-243-2330) · 가격은 후기 기준",
-     "map": "포항 시민제과",
-     "addr": "경상북도 포항시 북구 불종로 48",
-     "badges": [
-      {
-       "t": "must",
-       "x": "유통기한 확인"
-      }
-     ],
-     "cost": "약 2만원(추정)"
-    },
-    {
-     "time": "17:45",
-     "at": "17:45",
+     "time": "17:30",
+     "at": "17:30",
      "type": "move",
      "title": "김포로 출발",
      "desc": "약 5시간 · 밤 11시 전후 도착 예상 · 빙판이 심하면 1박 더 하고 다음 날 귀가",
@@ -415,19 +396,19 @@ const TRIP = {
   {
    "cat": "mul",
    "rank": "1순위",
-   "name": "황물회",
+   "name": "퐝물회",
    "rating": 4.8,
    "reviews": 332,
    "meal": "26일 아점",
-   "menu": "황물회(전복·해삼·성게)·오징어물회·가자미물회",
-   "price": "2만원 안팎(추정)",
+   "menu": "퐝물회(전복·해삼·성게)·오징어물회·참가자미물회·오징어튀김",
+   "price": "퐝물회 25,000원 · 오징어 23,000원 · 참가자미 19,000원 (후기 기준)",
    "hours": "10:30~23:00 (토)",
-   "parking": "미확인",
+   "parking": "가게 앞 · 맞은편 해수욕장 공영주차장",
    "kids": "셀프바 · 오징어튀김",
-   "note": "영일대 바로 앞",
+   "note": "셀프바 · 새로 연 곳 · 후기 호불호 있음 · 주말 대기 후기",
    "addr": "경상북도 포항시 북구 해안로 203-1",
    "tel": "054-242-3124",
-   "map": "황물회"
+   "map": "퐝물회"
   },
   {
    "cat": "mul",
@@ -631,7 +612,7 @@ const TRIP = {
    "cat": "in",
    "name": "경북교육청과학원",
    "desc": "무료 체험 전시 · 월·공휴일 휴관 · 12:30~13:30 점심 휴관",
-   "status": "26일 추천",
+   "status": "대안",
    "addr": "경상북도 포항시 북구 우미길 93",
    "map": "경상북도교육청과학원",
    "rating": 4.6,
@@ -641,7 +622,7 @@ const TRIP = {
    "cat": "in",
    "name": "로보라이프뮤지엄",
    "desc": "로봇 전시·체험 · 10~17시 · 일 휴무",
-   "status": "유료 · 예약 확인 필요",
+   "status": "26일 13:30 예약 완료",
    "addr": "경상북도 포항시 남구 지곡로 39",
    "map": "로보라이프뮤지엄",
    "rating": 4.2,
@@ -893,7 +874,7 @@ const TRIP = {
     ],
     [
      "식비",
-     "합계 약 59~66만원 (대게 30~35만 · 나머지 추정)"
+     "합계 약 60~67만원 (대게 30~35만 · 나머지 추정)"
     ]
    ]
   }
@@ -1220,7 +1201,7 @@ a{color:inherit;text-decoration:none}
 
   function render(){
     var fn = defs.filter(function(d){ return d[0] === S.tab; })[0][2];
-    $('view').innerHTML = fn() + '<div class="foot">' + esc(T.title) + ' · Travel Dashboard v3.7</div>';
+    $('view').innerHTML = fn() + '<div class="foot">' + esc(T.title) + ' · Travel Dashboard v3.9</div>';
     document.querySelectorAll('.tb').forEach(function(b){ b.classList.toggle('on', b.dataset.t === S.tab); });
   }
   var tt;
