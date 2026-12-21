@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#24305A">
-<title>Han's Family Travel Plan · 전주 1박 2일</title>
+<meta name="theme-color" content="#0D1B36">
+<title>Han's Family Travel Plan · 크리스마스 대게 여행</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <!-- ==========================================================
-  TRAVEL DASHBOARD TEMPLATE v3.2 (앱형 + 비주얼 히어로)
+  TRAVEL DASHBOARD TEMPLATE v3.7 (앱형 + 비주얼 히어로)
   다음 여행: 아래 trip-data 블록의 TRIP만 수정하세요. 화면 코드는 건드리지 않습니다.
   - 값이 비어 있는 탭(맛집/후보지/간식/마트)은 자동으로 숨겨집니다.
   - 일정 type: meal activity hotel snack move shopping meeting
@@ -23,155 +23,881 @@
 ========================================================== -->
 <script id="trip-data">
 const TRIP = {
-  brand: "Han's Family Travel Plan",
-  scene: "hanok",
-  heroImage: "",   // 사진 경로 (예: "img/jeonju.jpg") · 비워두면 일러스트 장면
-  title: "전주 1박 2일",
-  en: "JEONJU · 2026",
-  dates: "10.24 토 – 10.25 일",
-  chips: ["3인 가족", "자차", "MH HOTEL 금암터미널 4호점"],
-  theme: { accent: "#2F6B5E", accentSoft: "#E3EFEB", heroA: "#24305A", heroB: "#C35F6B", heroC: "#F7C893", heroSun: "#FFE3A8", heroInk: "#1B2144" },
-  tabLabels: { schedule: "일정", food: "맛집", spots: "후보지", park: "주차", stay: "숙소", snack: "간식", mart: "마트·기념품" },
-
-  days: [
-    { id: "d1", label: "토 10/24", num: "01", iso: "2026-10-24", date: "10월 24일 토요일", theme: "밤 이동 · 김포 → 전주", items: [
-      { time: "밤", at: "", type: "move", title: "김포 출발 → 전주 MH HOTEL 금암터미널 4호점", desc: "출발 시각 미정 · 휴게소에서 아이 컨디션 체크",
-        badges: [{ t: "car", x: "자차" }], map: "전주 MH HOTEL 금암터미널4호점", addr: "전북특별자치도 전주시 덕진구 용산1길 6-3" },
-      { time: "도착", at: "", type: "hotel", title: "MH HOTEL 금암터미널 4호점 체크인", desc: "체크인 15:00 기준 · 심야 도착이라 호텔에 미리 연락",
-        badges: [{ t: "car", x: "1객실 1차량" }, { t: "must", x: "이중주차 시 차 키 보관" }], map: "전주 MH HOTEL 금암터미널4호점", addr: "전북특별자치도 전주시 덕진구 용산1길 6-3" }
-    ]},
-    { id: "d2", label: "일 10/25", num: "02", iso: "2026-10-25", date: "10월 25일 일요일", theme: "공간플랜 미팅 · 12:00", items: [
-      { time: "09:30", at: "09:30", type: "hotel", title: "체크아웃 · 출발", desc: "체크아웃은 12:00이지만 미팅 때문에 아침에 퇴실 · 짐은 차에",
-        badges: [{ t: "must", x: "호텔 조식은 평일만" }], map: "전주 MH HOTEL 금암터미널4호점", addr: "전북특별자치도 전주시 덕진구 용산1길 6-3" },
-      { time: "10:00", at: "10:00", type: "meal", title: "아침 · 백송회관", desc: "구글 4.1 (리뷰 755) · 전주비빔밥·갈비탕 · 10:00 오픈 시간에 맞춰 도착",
-        cost: "1인 약 1만원", badges: [{ t: "must", x: "육회·육사시미는 생고기 → 아이는 익힌 메뉴" }], map: "백송회관 전주", addr: "전북특별자치도 전주시 완산구 기린대로 177" },
-      { time: "11:00", at: "11:00", type: "move", title: "공간플랜으로 이동", desc: "도착 예상 시각을 내비로 확인하고 출발",
-        map: "전주시 덕진구 송천동2가 1452-3", addr: "전주시 덕진구 송천동2가 1452-3" },
-      { time: "11:30", at: "11:30", type: "move", title: "공간플랜 도착 · 주차", desc: "미팅 30분 전 도착 목표", map: "전주시 덕진구 송천동2가 1452-3", addr: "전주시 덕진구 송천동2가 1452-3" },
-      { time: "12:00", at: "12:00", type: "meeting", title: "공간플랜 미팅", desc: "미팅 종료 시각 미정 · 끝나면 한옥마을로 이동",
-        badges: [{ t: "res", x: "미팅 예정" }], map: "전주시 덕진구 송천동2가 1452-3", addr: "전주시 덕진구 송천동2가 1452-3" },
-      { time: "미팅 후", at: "", type: "move", title: "한옥마을 주차 · 제2공영주차장", desc: "실내 · 1일 최대 14,400원 · 만차 시 제1 → 제3 → 제4(무료·셔틀) 순서",
-        badges: [{ t: "must", x: "주말 혼잡 · 대기 가능" }], map: "전주 한옥마을 제2공영주차장", addr: "전북특별자치도 전주시 완산구 어진길 30-10" },
-      { time: "미팅 후", at: "", type: "meal", title: "점심 · 교동육전 (한옥마을)", desc: "소고기 육전 · 지난번 맛있게 먹은 육전집 선택 · 10:00~22:00",
-        cost: "1인 1만원 이하(구글 가격대)", badges: [{ t: "must", x: "구글 3.6(25) 기준 미달 · 직접 선택" }], map: "교동육전 전주", addr: "전북특별자치도 전주시 완산구 교동 70-6" },
-      { time: "후식", at: "", type: "snack", title: "카페 · Cafe1938", desc: "구글 4.9 (리뷰 681) · 어진길 · 22:30 종료",
-        badges: [{ t: "car", x: "한옥마을 도보" }], map: "Cafe1938 전주", addr: "전북특별자치도 전주시 완산구 어진길 78" },
-      { time: "간식", at: "", type: "snack", title: "간식 · PNB 풍년제과 본점", desc: "구글 4.1 (리뷰 1,748) · 초코파이 · 21:30 종료 (한옥마을 밖, 팔달로)",
-        map: "PNB풍년제과 본점", addr: "전북특별자치도 전주시 완산구 팔달로 180" }
-    ]}
-  ],
-
-  menuCats: [
-    { id: "bibim", label: "비빔밥", emoji: "🍚" },
-    { id: "jeon", label: "육전", emoji: "🥩" },
-    { id: "cafe", label: "카페", emoji: "☕" },
-    { id: "gukbap", label: "콩나물국밥", emoji: "🍲" },
-    { id: "hanjeong", label: "한정식·갈비", emoji: "🍖" },
-    { id: "sundae", label: "시장·순대", emoji: "🥟" },
-    { id: "noodle", label: "면류", emoji: "🍜" },
-    { id: "gamaek", label: "가맥·야식", emoji: "🍺" },
-    { id: "street", label: "길거리·간식", emoji: "🍡" }
-  ],
-  restaurants: [
-    { cat: "bibim", rank: "아침 1순위", name: "백송회관", rating: 4.1, reviews: 755, meal: "10:00 아침",
-      menu: "전주비빔밥·육회비빔밥 각 약 1만원 · 갈비탕 (리뷰 최다: 반찬·육사시미·갈비탕·전주비빔밥)", price: "1인 약 1만원", hours: "10:00–22:00 (직접 확인)", parking: "미확인", kids: "전주비빔밥·갈비탕 추천 (육회·육사시미는 생고기)",
-      note: "반찬 풍성 · 육사시미 서비스 반찬", addr: "전북특별자치도 전주시 완산구 기린대로 177", map: "백송회관 전주" },
-    { cat: "jeon", rank: "점심 선택", name: "교동육전", rating: 3.6, reviews: 25, meal: "한옥마을 점심",
-      menu: "소고기 육전 · 식혜 (동태전 서비스 리뷰)", price: "1인 1만원 이하(구글 가격대)", hours: "10:00–22:00 (직접 확인)", parking: "미확인", kids: "익힌 전 · 아이 OK",
-      note: "구글 4.0 미만(리뷰 25개) · 직접 선택한 곳 · 네이버 미확인", addr: "전북특별자치도 전주시 완산구 교동 70-6", map: "교동육전 전주" },
-    { cat: "bibim", rank: "대안", name: "하숙영가마솥비빔밥", rating: 4.1, reviews: 1496, meal: "한옥마을 점심 대안",
-      menu: "가마솥비빔밥 (대표 메뉴·단가 미확인)", price: "1만~2만원대", hours: "15:30–17:30 브레이크 · 오픈 시각 미확인", parking: "미확인",
-      note: "한옥마을 내 · 리뷰 많음", addr: "전북특별자치도 전주시 완산구 전라감영5길 19-3", map: "하숙영가마솥비빔밥 전주" },
-    { cat: "bibim", rank: "대안", name: "한국관 본점", rating: 4.2, reviews: 392, meal: "점심 대안 (11:30~)",
-      menu: "육회비빔밥 15,000원 (리뷰 언급)", price: "1만~2만원대", hours: "11:30 오픈 · 아침 불가", parking: "미확인", kids: "육회 대신 일반 비빔밥",
-      note: "호텔(금암동)과 같은 권역", addr: "전북특별자치도 전주시 덕진구 기린대로 425", map: "한국관 본점 전주" },
-    { cat: "bibim", rank: "대안", name: "전주 풍남문비빔밥", rating: 4.7, reviews: 119, meal: "남부시장 점심 대안",
-      menu: "비빔밥 (단가 미확인)", price: "1만원 이하", hours: "18:00 종료 · 오픈 시각 미확인", parking: "시장 주차 미확인",
-      note: "평점 높음 · 리뷰는 적은 편", addr: "전북특별자치도 전주시 완산구 풍남문1길 19-3 남부시장 6동 95호", map: "전주 풍남문비빔밥" },
-    { cat: "cafe", rank: "1순위", name: "Cafe1938", rating: 4.9, reviews: 681, meal: "한옥마을 카페",
-      menu: "대표 메뉴 미확인", price: "1만원 이하(구글 가격대)", hours: "~22:30 종료 · 오픈 시각 미확인", parking: "미확인",
-      note: "어진길 · 한옥마을 안", addr: "전북특별자치도 전주시 완산구 어진길 78", map: "Cafe1938 전주" },
-    { cat: "cafe", rank: "2순위", name: "카페 마시랑게", rating: 4.5, reviews: 539, meal: "한옥마을 카페",
-      menu: "대표 메뉴 미확인", price: "1만원 이하(구글 가격대)", hours: "~21:00 종료 · 오픈 시각 미확인", parking: "미확인",
-      note: "1층 모던 · 2층 한옥 분위기 (리뷰)", addr: "전북특별자치도 전주시 완산구 전동성당길 100", map: "카페 마시랑게 전주" },
-    { cat: "cafe", rank: "3순위", name: "전주한옥마을카페 전망", rating: 4.2, reviews: 1147, meal: "한옥마을 카페",
-      menu: "대표 메뉴 미확인", price: "1만원 이하(구글 가격대)", hours: "~23:00 종료 · 오픈 시각 미확인", parking: "미확인",
-      note: "리뷰 가장 많음 · 전망", addr: "전북특별자치도 전주시 완산구 한지길 89", map: "전주한옥마을카페 전망" },
-    { cat: "gukbap", rank: "참고", name: "전주왱이콩나물국밥", rating: 4.2, reviews: 1087, meal: "콩나물국밥 참고",
-      menu: "콩나물국밥(단일 메뉴) · 어린이국밥", price: "가격대 1~2만원", hours: "07:00–20:30 · 연중무휴", parking: "가능", kids: "어린이국밥 있음",
-      note: "한옥마을 동문 쪽 · 맑은 국물", addr: "전북특별자치도 전주시 완산구 동문길 88", map: "전주왱이콩나물국밥전문점" },
-    { cat: "gukbap", rank: "참고", name: "현대옥 전주본점", rating: 4.3, reviews: 3574, meal: "콩나물국밥 참고",
-      menu: "콩나물국밥 · 수란", price: "가격대 1~2만원", hours: "24시간 영업", parking: "미확인",
-      note: "평점·리뷰 최다 · 한옥마을 밖", addr: "전북특별자치도 전주시 완산구 화산천변2길 7-4", map: "현대옥 전주본점" },
-    { cat: "gukbap", rank: "참고", name: "삼백집 전주 본점", rating: 4.0, reviews: 2531, meal: "콩나물국밥 참고",
-      menu: "콩나물국밥 8,000원(리뷰 언급)", price: "1만원 이하", hours: "~22:00 마감 · 오픈 시간 미확인", parking: "미확인",
-      note: "평점 4.0 · 기준선 통과", addr: "전북특별자치도 전주시 완산구 전주객사2길 22", map: "삼백집 전주 본점" }
-  ],
-
-  spotCats: [
-    { id: "hanok", label: "한옥·전통", emoji: "🏯" },
-    { id: "night", label: "야경", emoji: "🌙" },
-    { id: "kids", label: "아이 체험", emoji: "🎈" },
-    { id: "rest", label: "휴식·산책", emoji: "🌿" },
-    { id: "market", label: "시장·먹거리", emoji: "🛍" }
-  ],
-  spots: [
-    { cat: "hanok", name: "경기전", desc: "한옥마을 중심 · 미팅 전후 산책 후보", status: "평점·주소 조사 예정", map: "전주 경기전", addr: "" },
-    { cat: "hanok", name: "전동성당", desc: "경기전 바로 옆", status: "평점·주소 조사 예정", map: "전주 전동성당", addr: "" },
-    { cat: "night", name: "오목대", desc: "한옥마을 전경 · 야경 포인트", status: "평점·주소 조사 예정", map: "전주 오목대", addr: "" },
-    { cat: "rest", name: "덕진공원", desc: "호텔에서 가까운 산책 후보", status: "평점·주소 조사 예정", map: "전주 덕진공원", addr: "" },
-    { cat: "market", name: "남부시장", desc: "시장 먹거리 · 간식", status: "평점·주소 조사 예정", map: "전주 남부시장", addr: "" }
-  ],
-
-  parkCats: [
-    { id: "hanok", label: "한옥마을", emoji: "🏯" }
-  ],
-  // 공영 요금은 2024.7 인상 기준(전주시·전북일보 2025.9). 구글 평점이 없는 곳은 생략.
-  parking: [
-    { cat: "hanok", rank: "추천", name: "한옥마을 제2공영주차장", kind: "공영·실내", rating: 5.0, reviews: 1,
-      fee: "30분 1,200원 · 추가 15분 600원 · 1일 최대 14,400원", hours: "24시간 (자료 기준)", size: "170대 이상", walk: "약 15분 (블로그 기준)",
-      note: "실내 주차 · 전기차 급속충전 · 교동육전·Cafe1938과 같은 어진길 쪽", addr: "전북특별자치도 전주시 완산구 어진길 30-10", map: "전주 한옥마을 제2공영주차장" },
-    { cat: "hanok", rank: "1", name: "한옥마을 제1공영주차장", kind: "공영·노외", rating: 3.8, reviews: 1899,
-      fee: "30분 1,200원 · 추가 15분 600원 · 1일 최대 14,400원", hours: "24시간 · 063-239-2767", size: "290대 이상", walk: "약 15분 (블로그 기준)",
-      note: "관광안내소·화장실 · 전기차 급속충전 · 주말엔 30분 이상 대기 리뷰 많음", addr: "전북특별자치도 전주시 완산구 기린대로 99", map: "한옥마을 제1공영주차장" },
-    { cat: "hanok", rank: "3", name: "한옥마을 제3공영주차장", kind: "공영", rating: 0, reviews: 0,
-      fee: "30분 1,200원 · 추가 15분 600원 · 1일 최대 14,400원", hours: "24시간 (자료 기준)", size: "70대 이상", walk: "약 20분 (블로그 기준)",
-      note: "제1·2가 만차일 때 대안 · 기린대로를 건너야 함 · 구글 리뷰 없음", addr: "전북특별자치도 전주시 완산구 간납로 20", map: "한옥마을 제3공영주차장" },
-    { cat: "hanok", rank: "노상", name: "기린로 노상 공영주차장", kind: "공영·노상", rating: 0, reviews: 0,
-      fee: "30분 1,000원 · 추가 15분 500원", hours: "운영시간 제한 (하절기 10–19시 / 동절기 09–18시, 10월 적용 구간은 미확인)", size: "130대 이상", walk: "약 15분 (블로그 기준)",
-      note: "오목대~한벽터널 도로변 · 시간 제한 있어 점심~오후 이용 시 확인 필요", addr: "전북특별자치도 전주시 완산구 교동 산 1-11", map: "기린로 노상 공영주차장 전주" },
-    { cat: "hanok", rank: "무료", name: "한옥마을 제4공영주차장", kind: "공영·무료+셔틀", rating: 4.3, reviews: 89,
-      fee: "무료", hours: "셔틀 운영시간 미확인", size: "630대 이상", walk: "차로 약 5분 · 무료 셔틀 (걸어서 약 40분)",
-      note: "혼잡할 때 최후 수단 · 셔틀 대기 감안 · 아이와는 비추천", addr: "전북특별자치도 전주시 완산구 대성동 345-1", map: "전주 한옥마을 제4공영주차장" },
-    { cat: "hanok", rank: "민영", name: "전동성당 인근 카카오T 주차장", kind: "민영", rating: 0, reviews: 0,
-      fee: "1시간 3,000원 · 3시간 5,000원 · 1일 8,000원 (전북일보 2025.9)", hours: "미확인", size: "미확인", walk: "전동성당 인근 · 가까움",
-      note: "정확한 위치는 카카오T에서 확인 · 가격은 변동 가능", addr: "", map: "전동성당 주차장 전주" },
-    { cat: "hanok", rank: "민영", name: "남부시장 주차장", kind: "민영", rating: 0, reviews: 0,
-      fee: "1시간 1,200원 (시장 이용 시 1시간 무료 쿠폰) · 1일 6,000원", hours: "24시간 (자료 기준)", size: "미확인", walk: "약 20분 (블로그 기준)",
-      note: "1일권이 가장 저렴 · 일요일 시장 운영 여부는 미확인", addr: "전북특별자치도 전주시 완산구 전동 259", map: "남부시장 주차장 전주" },
-    { cat: "hanok", rank: "민영", name: "풍남문 주차장", kind: "민영", rating: 0, reviews: 0,
-      fee: "1시간 2,000원 · 1일 12,000원", hours: "미확인", size: "미확인", walk: "미확인",
-      note: "전북일보 2025.9 기준", addr: "", map: "풍남문 주차장 전주" },
-    { cat: "hanok", rank: "민영", name: "동문상가 주차장", kind: "민영", rating: 0, reviews: 0,
-      fee: "1시간 1,800원 · 1일 9,000원", hours: "미확인", size: "미확인", walk: "미확인",
-      note: "전북일보 2025.9 기준 · 동문길 쪽", addr: "", map: "동문상가 주차장 전주" }
-  ],
-
-  snacks: [
-    { date: "10/25 일", name: "PNB 풍년제과 본점", hours: "~21:30 종료", items: "초코파이 · 구글 4.1 (1,748)", dist: "한옥마을 밖 · 팔달로", map: "PNB풍년제과 본점", addr: "전북특별자치도 전주시 완산구 팔달로 180" },
-    { date: "10/25 일", name: "전주 풍년제과 본점", hours: "~22:00 종료", items: "구글 4.8 (457) · 대표 메뉴 미확인", dist: "팔달로", map: "전주 풍년제과 본점", addr: "전북특별자치도 전주시 완산구 팔달로 141" },
-    { date: "10/25 일", name: "만년닭강정 한옥마을점", hours: "~21:00 종료", items: "닭강정 · 구글 4.9 (136)", dist: "한옥마을 안 · 태조로", map: "만년닭강정 한옥마을점", addr: "전북특별자치도 완산구 태조로 27" }
-  ],  // { date:"10/24 토", day:"1", name:"", hours:"", items:"", dist:"", map:"", addr:"" }
-  mart: [],    // { icon:"🏪", name:"", hours:"", items:"", tip:"", map:"", addr:"" }
-
-  stay: [
-    { title: "MH HOTEL 금암터미널 4호점", map: "전주 MH HOTEL 금암터미널4호점", addr: "전북특별자치도 전주시 덕진구 용산1길 6-3", rows: [
-      ["체크인/아웃", "15:00 / 12:00"],
-      ["주차", "가능 · 1객실 1차량 (이중주차 시 안내실에 차 키 보관)"],
-      ["조식", "월~금 07~09시만 운영 → 일요일 이용 불가", true],
-      ["한옥마을까지", "약 3.5km · 차로 10분"]
-    ]}
-  ]
+ "brand": "Han's Family Travel Plan",
+ "scene": "xmas",
+ "heroImage": "",
+ "title": "크리스마스 대게 여행",
+ "en": "MERRY CRAB-MAS · 2026",
+ "dates": "영덕·포항 2박 3일 · 12.24 목 – 26 토",
+ "chips": [
+  "3인 가족",
+  "자차",
+  "🎄 크리스마스",
+  "🦀 영덕대게"
+ ],
+ "theme": {
+  "accent": "#B3313B",
+  "accentSoft": "#FBE8E8",
+  "heroA": "#0D1B36",
+  "heroB": "#1D4A4A",
+  "heroC": "#8E2F3B",
+  "heroSun": "#FFE3A8",
+  "heroInk": "#0F1E38"
+ },
+ "tabLabels": {
+  "schedule": "일정",
+  "food": "맛집",
+  "spots": "후보지",
+  "park": "주차",
+  "stay": "숙소",
+  "snack": "간식"
+ },
+ "days": [
+  {
+   "id": "d1",
+   "label": "목 12/24",
+   "num": "01",
+   "iso": "2026-12-24",
+   "date": "12월 24일 목요일",
+   "theme": "퇴근 후 → 수안보",
+   "items": [
+    {
+     "time": "19:30",
+     "at": "19:30",
+     "type": "meal",
+     "title": "고촌역 가족 합류 · 저녁",
+     "desc": "식사는 1시간 안에",
+     "map": "김포 고촌역",
+     "addr": "경기도 김포시 고촌읍 고촌역",
+     "badges": []
+    },
+    {
+     "time": "20:30",
+     "at": "20:30",
+     "type": "move",
+     "title": "수안보로 출발",
+     "desc": "예상 2시간 30분~3시간 30분 · 연휴 전날 정체 감안",
+     "map": "라마다 바이 윈덤 충주 수안보",
+     "addr": "충청북도 충주시 수안보면 조산공원길 99",
+     "badges": [
+      {
+       "t": "car",
+       "x": "자차"
+      },
+      {
+       "t": "must",
+       "x": "출발 전 타이어·워셔액 확인"
+      }
+     ]
+    },
+    {
+     "time": "심야",
+     "at": "",
+     "type": "hotel",
+     "title": "라마다 수안보 도착",
+     "desc": "23:00~자정 예상 · 늦은 도착을 미리 전화 (043-848-8833)",
+     "map": "라마다 바이 윈덤 충주 수안보",
+     "addr": "충청북도 충주시 수안보면 조산공원길 99",
+     "badges": [
+      {
+       "t": "res",
+       "x": "늦은 체크인 알리기"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d2",
+   "label": "금 12/25",
+   "num": "02",
+   "iso": "2026-12-25",
+   "date": "12월 25일 금요일",
+   "theme": "🎄 크리스마스 대게 만찬",
+   "items": [
+    {
+     "time": "08:00",
+     "at": "08:00",
+     "type": "hotel",
+     "title": "기상 · 창밖 눈 확인",
+     "desc": "눈이 쌓였으면 도로 상황 확인 후 출발 · 체크아웃 11:00까지",
+     "map": "라마다 바이 윈덤 충주 수안보",
+     "addr": "충청북도 충주시 수안보면 조산공원길 99",
+     "badges": []
+    },
+    {
+     "time": "10:00",
+     "at": "10:00",
+     "type": "meal",
+     "title": "아점 · 남한강올갱이국",
+     "desc": "구글 4.3 (80) · 아이는 돌솥비빔밥·만둣국 (리뷰 추천) · 08:30~19:30",
+     "map": "남한강올갱이국 수안보",
+     "addr": "충청북도 충주시 수안보면 온천리 289-5",
+     "badges": [],
+     "cost": "3인 약 3만원(추정)"
+    },
+    {
+     "time": "11:00",
+     "at": "11:00",
+     "type": "move",
+     "title": "영덕 강구항으로 출발",
+     "desc": "맑으면 약 3시간 · 눈길이면 더 걸림 · 휴게소 1회",
+     "map": "해파랑공원 주차장",
+     "addr": "경상북도 영덕군 강구면 강구리 581",
+     "badges": [
+      {
+       "t": "must",
+       "x": "눈길 감속 · 체인 준비"
+      }
+     ]
+    },
+    {
+     "time": "14:30",
+     "at": "14:30",
+     "type": "activity",
+     "title": "해파랑공원 · 바다 보고 공놀이",
+     "desc": "구글 4.2 (2,532) · 넓은 바닷가 공원 · 30~40분 · 춥거나 눈이 오면 짧게",
+     "map": "영덕 해파랑공원",
+     "addr": "경상북도 영덕군 강구면 강구리 581",
+     "badges": [
+      {
+       "t": "free",
+       "x": "무료"
+      },
+      {
+       "t": "car",
+       "x": "공·장갑 챙기기"
+      }
+     ]
+    },
+    {
+     "time": "15:30",
+     "at": "15:30",
+     "type": "meal",
+     "title": "🎄 크리스마스 만찬 · 영덕대게 (귀빈대게회타운)",
+     "desc": "구글 4.8 (318) · 국산 대게 2~3마리 · 게딱지밥까지 · 가격과 원산지를 먼저 확인",
+     "map": "귀빈대게회타운",
+     "addr": "경상북도 영덕군 영덕대게로 207",
+     "badges": [
+      {
+       "t": "res",
+       "x": "010-8956-4024 예약"
+      }
+     ],
+     "cost": "예산 30~35만원"
+    },
+    {
+     "time": "17:45",
+     "at": "17:45",
+     "type": "shopping",
+     "title": "회 한 접시 포장 · 죽도시장",
+     "desc": "숙소 가는 길에 들름 · 대게 뒤라 소(小)자면 충분 · 눈길로 늦으면 영덕에서 포장",
+     "map": "포항 죽도시장 공영주차장",
+     "addr": "경상북도 포항시 북구 해동로167번길 4-11",
+     "badges": [],
+     "cost": "약 4만원(추정)"
+    },
+    {
+     "time": "18:00",
+     "at": "18:00",
+     "type": "snack",
+     "title": "죽도시장 간식 · 호떡·고로케·닭강정",
+     "desc": "할매호떡(전통 1,000원·치즈 3,500원) · 죽도명가고로케(고로케·찹쌀도넛) · 죽도 닭강정 포장 · 늦었으면 한두 곳만",
+     "map": "죽도시장 할매호떡",
+     "addr": "경상북도 포항시 북구 죽도시장길 4-1",
+     "badges": [],
+     "cost": "약 2만원(추정)"
+    },
+    {
+     "time": "18:40",
+     "at": "18:40",
+     "type": "hotel",
+     "title": "포항 에어비앤비 · 회로 마무리",
+     "desc": "체크인 15:00부터 · 편의점에서 내일 물·간식 · 일찍 취침",
+     "map": "포항시 천마로45번길 21",
+     "addr": "경상북도 포항시 북구 천마로45번길 21, 2층 201호",
+     "badges": [
+      {
+       "t": "must",
+       "x": "출입 방법 미리 확인"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "label": "토 12/26",
+   "num": "03",
+   "iso": "2026-12-26",
+   "date": "12월 26일 토요일",
+   "theme": "한파 · 물회와 과학관",
+   "items": [
+    {
+     "time": "11:00",
+     "at": "11:00",
+     "type": "hotel",
+     "title": "에어비앤비 체크아웃",
+     "desc": "낮에도 영하 예보 · 내복·목도리·장갑",
+     "map": "포항시 천마로45번길 21",
+     "addr": "경상북도 포항시 북구 천마로45번길 21, 2층 201호",
+     "badges": []
+    },
+    {
+     "time": "11:15",
+     "at": "11:15",
+     "type": "meal",
+     "title": "아점 · 황물회",
+     "desc": "구글 4.8 (332) · 오징어물회·가자미물회 · 셀프바(떡볶이·김밥) · 아이 동반 후기",
+     "map": "황물회 영일대",
+     "addr": "경상북도 포항시 북구 해안로 203-1",
+     "badges": [
+      {
+       "t": "must",
+       "x": "아이는 맵지 않은 메뉴"
+      }
+     ],
+     "cost": "3인 약 6만원(추정)"
+    },
+    {
+     "time": "12:30",
+     "at": "12:30",
+     "type": "activity",
+     "title": "영일대 해변 · 스페이스워크(선택)",
+     "desc": "바람 없고 눈이 다 녹았을 때만 스페이스워크 · 키 110cm 초과 · 토요일 10~18시",
+     "map": "환호공원 스페이스워크",
+     "addr": "경상북도 포항시 북구 환호공원길 30",
+     "badges": [
+      {
+       "t": "free",
+       "x": "무료"
+      },
+      {
+       "t": "must",
+       "x": "강풍·눈비 시 통제"
+      }
+     ]
+    },
+    {
+     "time": "13:30",
+     "at": "13:30",
+     "type": "activity",
+     "title": "경북교육청과학원 (실내)",
+     "desc": "구글 4.6 (118) · 체험 전시 · 13:30~17:00 · 추운 날 최적",
+     "map": "경상북도교육청과학원",
+     "addr": "경상북도 포항시 북구 우미길 93",
+     "badges": [
+      {
+       "t": "free",
+       "x": "무료"
+      }
+     ]
+    },
+    {
+     "time": "16:00",
+     "at": "16:00",
+     "type": "meal",
+     "title": "점저 · 포갈집",
+     "desc": "구글 4.6 (839) · 고기구이 · 11:30~01:00",
+     "map": "포갈집 포항",
+     "addr": "경상북도 포항시 북구 삼호로 213-1",
+     "badges": [],
+     "cost": "3인 6~9만원(추정)"
+    },
+    {
+     "time": "17:20",
+     "at": "17:20",
+     "type": "shopping",
+     "title": "시민제과 · 귀갓길 빵·선물",
+     "desc": "추천: 1949단팥빵 2,300원 · 생크림단팥빵 3,200원 · 1949찹쌀떡(오전 11시 이후 선물세트 후기) · 정구지(부추)빵 · 검정고무신(팥·버터) · 09:00~22:00 (054-243-2330) · 가격은 후기 기준",
+     "map": "포항 시민제과",
+     "addr": "경상북도 포항시 북구 불종로 48",
+     "badges": [
+      {
+       "t": "must",
+       "x": "유통기한 확인"
+      }
+     ],
+     "cost": "약 2만원(추정)"
+    },
+    {
+     "time": "17:45",
+     "at": "17:45",
+     "type": "move",
+     "title": "김포로 출발",
+     "desc": "약 5시간 · 밤 11시 전후 도착 예상 · 빙판이 심하면 1박 더 하고 다음 날 귀가",
+     "map": "김포 고촌역",
+     "addr": "경기도 김포시 고촌읍 고촌역",
+     "badges": [
+      {
+       "t": "must",
+       "x": "밤 살얼음 주의"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "menuCats": [
+  {
+   "id": "crab",
+   "label": "대게",
+   "emoji": "🦀"
+  },
+  {
+   "id": "mul",
+   "label": "물회",
+   "emoji": "🐟"
+  },
+  {
+   "id": "sashimi",
+   "label": "회 포장",
+   "emoji": "🍣"
+  },
+  {
+   "id": "meal",
+   "label": "식사·고기",
+   "emoji": "🍚"
+  }
+ ],
+ "restaurants": [
+  {
+   "cat": "crab",
+   "rank": "1순위",
+   "name": "귀빈대게회타운",
+   "rating": 4.8,
+   "reviews": 318,
+   "meal": "25일 15:30",
+   "menu": "대게 코스·대게찜 · 게 라면 서비스 후기",
+   "price": "시세 · 4인 게 3마리 약 36만원 후기",
+   "hours": "10:00~21:30",
+   "parking": "미확인",
+   "kids": "살 발라 주기 · 뜨거운 탕 주의",
+   "note": "평점·리뷰 수 모두 최상 · 2층 바다 전망",
+   "addr": "경상북도 영덕군 영덕대게로 207",
+   "tel": "010-8956-4024",
+   "map": "귀빈대게회타운"
+  },
+  {
+   "cat": "crab",
+   "rank": "대안",
+   "name": "이오대게 하저점",
+   "rating": 4.2,
+   "reviews": 309,
+   "meal": "25일 대안",
+   "menu": "대게 풀코스·물회",
+   "price": "대게 마리당 8~15만원(후기)",
+   "hours": "09:00~21:00",
+   "parking": "넓다는 소개",
+   "kids": "아기의자 후기",
+   "note": "바다 전망 · 아이 동반 후기 · 강구항에서 북쪽",
+   "addr": "경상북도 영덕군 강구면 영덕대게로 451",
+   "tel": "050-71465-8838",
+   "map": "이오대게 하저점"
+  },
+  {
+   "cat": "crab",
+   "rank": "대안",
+   "name": "청담대게",
+   "rating": 4.4,
+   "reviews": 106,
+   "meal": "25일 대안",
+   "menu": "박달대게 코스·물회",
+   "price": "시세",
+   "hours": "09:00~22:00 (목 07:30~, 일 ~21:00)",
+   "parking": "미확인",
+   "kids": "",
+   "note": "해파랑공원 근처 · 네이버 예약 10% 할인 후기(2026년 적용은 미확인)",
+   "addr": "경상북도 영덕군 강구면 강구대게길 31-1",
+   "tel": "010-4822-7035",
+   "map": "청담대게"
+  },
+  {
+   "cat": "mul",
+   "rank": "1순위",
+   "name": "황물회",
+   "rating": 4.8,
+   "reviews": 332,
+   "meal": "26일 아점",
+   "menu": "황물회(전복·해삼·성게)·오징어물회·가자미물회",
+   "price": "2만원 안팎(추정)",
+   "hours": "10:30~23:00 (토)",
+   "parking": "미확인",
+   "kids": "셀프바 · 오징어튀김",
+   "note": "영일대 바로 앞",
+   "addr": "경상북도 포항시 북구 해안로 203-1",
+   "tel": "054-242-3124",
+   "map": "황물회"
+  },
+  {
+   "cat": "mul",
+   "rank": "대안",
+   "name": "환여횟집",
+   "rating": 4.1,
+   "reviews": 4184,
+   "meal": "26일 대안",
+   "menu": "포항식 물회",
+   "price": "1만원대~(구글 가격대)",
+   "hours": "10:00~20:30",
+   "parking": "미확인",
+   "kids": "",
+   "note": "리뷰 최다 · 대기 후기 많음",
+   "addr": "경상북도 포항시 북구 해안로 189-1",
+   "tel": "054-251-8847",
+   "map": "환여횟집"
+  },
+  {
+   "cat": "mul",
+   "rank": "현지식",
+   "name": "수향회식당",
+   "rating": 4.5,
+   "reviews": 241,
+   "meal": "죽도시장",
+   "menu": "국물 없는 포항식 물회",
+   "price": "15,000원(리뷰)",
+   "hours": "10:30~20:00 · 수 휴무",
+   "parking": "시장 공영주차장",
+   "kids": "고추장 양념 — 아이는 덜 맵게",
+   "note": "전통 방식",
+   "addr": "경상북도 포항시 북구 죽도시장14길 3",
+   "tel": "054-241-1589",
+   "map": "수향회식당"
+  },
+  {
+   "cat": "sashimi",
+   "rank": "1순위",
+   "name": "죽도시장 수산물 회센터",
+   "rating": 4.1,
+   "reviews": 18738,
+   "meal": "25일 17:45",
+   "menu": "광어·우럭 또는 겨울 방어 소(小)",
+   "price": "약 4만원(추정)",
+   "hours": "시장 08:00~22:00",
+   "parking": "해동로167번길 공영주차장",
+   "kids": "날것 — 아이는 소량·신선한 것만",
+   "note": "평점·리뷰는 시장 전체 기준 · 점포는 현장 선택 · 아이스팩 요청",
+   "addr": "경상북도 포항시 북구 죽도시장13길 13",
+   "tel": "054-247-3776",
+   "map": "포항 죽도시장"
+  },
+  {
+   "cat": "sashimi",
+   "rank": "영덕",
+   "name": "노가네수산 (동광어시장 1층 17호)",
+   "rating": 4.5,
+   "reviews": 4,
+   "meal": "눈길로 늦을 때",
+   "menu": "회·대게 포장",
+   "price": "시세",
+   "hours": "09:00~19:30 (토 ~20:30)",
+   "parking": "어시장 주차장",
+   "kids": "",
+   "note": "리뷰 4개뿐 · 기준(리뷰 다수) 미달",
+   "addr": "경상북도 영덕군 강구면 영덕대게로 108-1",
+   "tel": "050-71310-5118",
+   "map": "동광어시장"
+  },
+  {
+   "cat": "meal",
+   "rank": "24~25일",
+   "name": "남한강올갱이국",
+   "rating": 4.3,
+   "reviews": 80,
+   "meal": "25일 아점",
+   "menu": "올갱이국·돌솥비빔밥·만둣국",
+   "price": "1만원 내외(추정)",
+   "hours": "08:30~19:30",
+   "parking": "가게 앞 가능 후기",
+   "kids": "돌솥비빔밥(뜨거움 주의)",
+   "note": "수안보 중심가",
+   "addr": "충청북도 충주시 수안보면 온천리 289-5",
+   "tel": "043-848-2147",
+   "map": "남한강올갱이국 수안보"
+  },
+  {
+   "cat": "meal",
+   "rank": "점저",
+   "name": "포갈집",
+   "rating": 4.6,
+   "reviews": 839,
+   "meal": "26일 16:00",
+   "menu": "고기구이·양념 소고기",
+   "price": "1인 2만원 안팎(추정)",
+   "hours": "11:30~01:00",
+   "parking": "미확인",
+   "kids": "불판 주의",
+   "note": "저녁 대기 후기",
+   "addr": "경상북도 포항시 북구 삼호로 213-1",
+   "tel": "010-8896-9251",
+   "map": "포갈집 포항"
+  },
+  {
+   "cat": "meal",
+   "rank": "아이 대안",
+   "name": "유쿠리 (돈카츠)",
+   "rating": 4.8,
+   "reviews": 95,
+   "meal": "26일 점저 대안",
+   "menu": "돈카츠",
+   "price": "1만원대(추정)",
+   "hours": "11:00~17:00 · 화 휴무",
+   "parking": "미확인",
+   "kids": "아이 먹기 좋다는 후기",
+   "note": "대기 후기 · 17시 마감",
+   "addr": "경상북도 포항시 북구 삼호로265번길 8-5",
+   "tel": "054-252-3738",
+   "map": "유쿠리 포항"
+  }
+ ],
+ "spotCats": [
+  {
+   "id": "sea",
+   "label": "바다·산책",
+   "emoji": "🌊"
+  },
+  {
+   "id": "ball",
+   "label": "공놀이",
+   "emoji": "⚽"
+  },
+  {
+   "id": "in",
+   "label": "실내",
+   "emoji": "🏛"
+  },
+  {
+   "id": "market",
+   "label": "시장",
+   "emoji": "🛍"
+  },
+  {
+   "id": "bath",
+   "label": "온천",
+   "emoji": "♨️"
+  }
+ ],
+ "spots": [
+  {
+   "cat": "ball",
+   "name": "해파랑공원",
+   "desc": "바닷가 넓은 공원 · 25일 기본 코스",
+   "status": "추천",
+   "addr": "경상북도 영덕군 강구면 강구리 581",
+   "map": "영덕 해파랑공원",
+   "rating": 4.2,
+   "reviews": 2532
+  },
+  {
+   "cat": "ball",
+   "name": "강구초등학교 운동장",
+   "desc": "해파랑공원에서 차로 몇 분",
+   "status": "휴일 개방 여부 미확인",
+   "addr": "경상북도 영덕군 강구면 오포리 601",
+   "map": "강구초등학교",
+   "rating": 0,
+   "reviews": 0
+  },
+  {
+   "cat": "sea",
+   "name": "삼사해상산책로",
+   "desc": "바다 위 산책로 · 강구항 남쪽",
+   "status": "눈·강풍 시 비추천",
+   "addr": "경상북도 영덕군 강구면 삼사리 662-10",
+   "map": "삼사해상산책로",
+   "rating": 4.1,
+   "reviews": 916
+  },
+  {
+   "cat": "sea",
+   "name": "환호공원 스페이스워크",
+   "desc": "철 계단 전망대 · 키 110cm 초과 · 만 12세 이하 보호자 동반",
+   "status": "날씨 따라",
+   "addr": "경상북도 포항시 북구 환호공원길 30",
+   "map": "환호공원 스페이스워크",
+   "rating": 4.5,
+   "reviews": 2150
+  },
+  {
+   "cat": "sea",
+   "name": "호미곶 해맞이광장",
+   "desc": "상생의 손 · 옆에 국립등대박물관(실내 · 무료 후기)",
+   "status": "시내에서 멀고 바람 셈",
+   "addr": "경상북도 포항시 남구 호미곶면 해맞이로150번길 20",
+   "map": "호미곶 해맞이광장",
+   "rating": 4.4,
+   "reviews": 5112
+  },
+  {
+   "cat": "in",
+   "name": "경북교육청과학원",
+   "desc": "무료 체험 전시 · 월·공휴일 휴관 · 12:30~13:30 점심 휴관",
+   "status": "26일 추천",
+   "addr": "경상북도 포항시 북구 우미길 93",
+   "map": "경상북도교육청과학원",
+   "rating": 4.6,
+   "reviews": 118
+  },
+  {
+   "cat": "in",
+   "name": "로보라이프뮤지엄",
+   "desc": "로봇 전시·체험 · 10~17시 · 일 휴무",
+   "status": "유료 · 예약 확인 필요",
+   "addr": "경상북도 포항시 남구 지곡로 39",
+   "map": "로보라이프뮤지엄",
+   "rating": 4.2,
+   "reviews": 142
+  },
+  {
+   "cat": "market",
+   "name": "죽도시장",
+   "desc": "동해안 큰 전통시장 · 호떡·건어물",
+   "status": "25일 회 포장",
+   "addr": "경상북도 포항시 북구 죽도시장13길 13",
+   "map": "포항 죽도시장",
+   "rating": 4.1,
+   "reviews": 18738
+  },
+  {
+   "cat": "bath",
+   "name": "호미곶온천랜드",
+   "desc": "해수·레몬탕 등 온천 · 식당 멸치국수 (리뷰 추천) · 성인 9,000원(리뷰), 아이 요금·영업시간은 전화 확인 054-276-8800 · 물놀이장은 여름만 · 주말 혼잡",
+   "status": "선택 · 시내에서 멂",
+   "addr": "경상북도 포항시 남구 구룡포읍 동해안로 4939",
+   "map": "호미곶온천랜드",
+   "rating": 4.2,
+   "reviews": 132
+  }
+ ],
+ "parkCats": [
+  {
+   "id": "yd",
+   "label": "영덕",
+   "emoji": "🦀"
+  },
+  {
+   "id": "jd",
+   "label": "죽도시장",
+   "emoji": "🛍"
+  },
+  {
+   "id": "yi",
+   "label": "영일대·환호",
+   "emoji": "🌊"
+  }
+ ],
+ "parking": [
+  {
+   "cat": "yd",
+   "rank": "추천",
+   "name": "해파랑공원 주차",
+   "kind": "공원",
+   "rating": 0,
+   "reviews": 0,
+   "fee": "미확인",
+   "hours": "",
+   "size": "",
+   "walk": "",
+   "note": "주차 편하다는 후기",
+   "addr": "경상북도 영덕군 강구면 강구리 581",
+   "map": "영덕 해파랑공원 주차장"
+  },
+  {
+   "cat": "jd",
+   "rank": "추천",
+   "name": "죽도시장 공영주차장 (해동로)",
+   "kind": "공영",
+   "rating": 4.7,
+   "reviews": 11,
+   "fee": "미확인",
+   "hours": "24시간",
+   "size": "",
+   "walk": "",
+   "note": "넓고 한산하다는 후기",
+   "addr": "경상북도 포항시 북구 해동로167번길 4-11",
+   "map": "죽도시장 공영주차장 (해동로)"
+  },
+  {
+   "cat": "jd",
+   "rank": "2",
+   "name": "죽도어시장 공영주차장",
+   "kind": "주차빌딩",
+   "rating": 4.0,
+   "reviews": 73,
+   "fee": "미확인",
+   "hours": "07:00~19:00",
+   "size": "",
+   "walk": "",
+   "note": "1층이 어시장 · 회 포장에 편함",
+   "addr": "경상북도 포항시 북구 죽도시장1길",
+   "map": "죽도어시장 공영주차장"
+  },
+  {
+   "cat": "jd",
+   "rank": "3",
+   "name": "오거리 공영주차장",
+   "kind": "공영",
+   "rating": 3.8,
+   "reviews": 182,
+   "fee": "30분 500원 · 이후 10분 200원 (리뷰)",
+   "hours": "",
+   "size": "",
+   "walk": "",
+   "note": "시장 남쪽",
+   "addr": "경상북도 포항시 북구 죽도동 12-185",
+   "map": "오거리공영주차장 포항"
+  },
+  {
+   "cat": "yi",
+   "rank": "",
+   "name": "환호공원 주차장",
+   "kind": "공영",
+   "rating": 0,
+   "reviews": 0,
+   "fee": "무료(안내 자료)",
+   "hours": "",
+   "size": "",
+   "walk": "",
+   "note": "입구까지 오르막 약 10분",
+   "addr": "경상북도 포항시 북구 환호공원길 30",
+   "map": "환호공원 주차장"
+  },
+  {
+   "cat": "yi",
+   "rank": "",
+   "name": "두무치 공영주차장",
+   "kind": "공영",
+   "rating": 0,
+   "reviews": 0,
+   "fee": "미확인",
+   "hours": "",
+   "size": "",
+   "walk": "",
+   "note": "영일대 물회 거리 인근",
+   "addr": "경상북도 포항시 북구 두호동",
+   "map": "두무치 공영주차장"
+  }
+ ],
+ "snacks": [
+  {
+   "date": "12/26",
+   "name": "시민제과 (빵)",
+   "hours": "09:00~22:00 · 054-243-2330",
+   "items": "1949단팥빵 2,300원 · 생크림단팥빵 3,200원 · 1949찹쌀떡(오전 11시 이후 선물세트 후기) · 정구지(부추)빵 · 검정고무신(팥·버터) (가격은 후기 기준)",
+   "dist": "구글 4.3 (643) · 죽도시장에서 수백 m",
+   "map": "포항 시민제과",
+   "addr": "경상북도 포항시 북구 불종로 48"
+  },
+  {
+   "date": "12/25·26",
+   "name": "할매호떡",
+   "hours": "영업시간 미확인",
+   "items": "전통호떡 1,000원 · 치즈호떡 3,500원 (리뷰 기준)",
+   "dist": "구글 4.7 (11) · 리뷰 적음 · 죽도시장",
+   "map": "죽도시장 할매호떡",
+   "addr": "경상북도 포항시 북구 죽도시장길 4-1"
+  },
+  {
+   "date": "12/25·26",
+   "name": "죽도명가고로케",
+   "hours": "영업시간 미확인",
+   "items": "고로케 · 찹쌀도넛 · 꽈배기 (가격 현장 확인)",
+   "dist": "구글 4.4 (5) · 리뷰 적음 · 죽도시장",
+   "map": "죽도명가고로케",
+   "addr": "경상북도 포항시 북구 죽도시장길 11"
+  },
+  {
+   "date": "12/25·26",
+   "name": "죽도 닭강정",
+   "hours": "08:00~19:00 · 수 휴무 · 010-2011-5521",
+   "items": "닭강정 포장 (아이는 안 매운 맛 · 가격 현장 확인)",
+   "dist": "구글 4.3 (6) · 리뷰 적음 · 죽도시장",
+   "map": "죽도닭강정 포항",
+   "addr": "경상북도 포항시 북구 죽도동 584-17"
+  }
+ ],
+ "mart": [],
+ "stay": [
+  {
+   "title": "1박 · 라마다 바이 윈덤 충주 수안보",
+   "map": "라마다 바이 윈덤 충주 수안보",
+   "addr": "충청북도 충주시 수안보면 조산공원길 99",
+   "rows": [
+    [
+     "날짜",
+     "12/24(목) 1박"
+    ],
+    [
+     "체크인/아웃",
+     "15:00 / 11:00"
+    ],
+    [
+     "전화",
+     "043-848-8833"
+    ],
+    [
+     "주차",
+     "무료"
+    ],
+    [
+     "참고",
+     "프런트 24시간 안내(예약 사이트) · 온천 사우나 · 일회용품 미제공 → 칫솔 지참",
+     true
+    ]
+   ]
+  },
+  {
+   "title": "2박 · 포항 에어비앤비",
+   "map": "포항시 천마로45번길 21",
+   "addr": "경상북도 포항시 북구 천마로45번길 21, 2층 201호",
+   "rows": [
+    [
+     "날짜",
+     "12/25(금) 1박"
+    ],
+    [
+     "체크인/아웃",
+     "15:00 / 11:00"
+    ],
+    [
+     "우편번호",
+     "37588"
+    ],
+    [
+     "영문",
+     "21 Cheonma-ro 45beon-gil, 2층 201호, Pohang-si"
+    ],
+    [
+     "확인할 것",
+     "출입 비밀번호·주차 위치·난방 사용법",
+     true
+    ]
+   ]
+  },
+  {
+   "title": "준비물 · 예산",
+   "map": "",
+   "addr": "",
+   "rows": [
+    [
+     "날씨",
+     "25일 눈 예보 · 26일 최고 -4℃ / 최저 -7℃ (12/21 조회)",
+     true
+    ],
+    [
+     "차량",
+     "스노타이어 또는 체인 · 영하용 워셔액 · 기름 여유"
+    ],
+    [
+     "아이",
+     "방한 부츠·장갑·여벌 양말·공·핫팩·멀미약(필요 시 약사 상담)"
+    ],
+    [
+     "식비",
+     "합계 약 59~66만원 (대게 30~35만 · 나머지 추정)"
+    ]
+   ]
+  }
+ ]
 };
 </script>
 <style>
@@ -328,6 +1054,21 @@ a{color:inherit;text-decoration:none}
   Object.keys(T.theme || {}).forEach(function(k){ rs.setProperty('--' + k, T.theme[k]); });
   $('h-brand').textContent = T.brand || '';
   var SCENES = {
+    xmas: `<svg viewBox="0 0 390 150" preserveAspectRatio="xMidYMax slice">
+<g fill="#fff" opacity=".8"><circle cx="125" cy="42" r="1.3"/><circle cx="374" cy="54" r="1.8"/><circle cx="84" cy="15" r="1.3"/><circle cx="15" cy="55" r="2.4"/><circle cx="153" cy="11" r="1.3"/><circle cx="271" cy="72" r="1.8"/><circle cx="146" cy="26" r="1.3"/><circle cx="139" cy="31" r="1.3"/><circle cx="333" cy="37" r="1.8"/><circle cx="104" cy="25" r="1.8"/><circle cx="153" cy="84" r="2.4"/><circle cx="195" cy="15" r="2.4"/><circle cx="177" cy="89" r="1.8"/><circle cx="264" cy="35" r="1.3"/><circle cx="131" cy="64" r="1.8"/><circle cx="50" cy="74" r="1.8"/><circle cx="8" cy="41" r="2.4"/><circle cx="365" cy="43" r="2.4"/><circle cx="104" cy="56" r="1.8"/><circle cx="311" cy="40" r="1.8"/><circle cx="236" cy="24" r="1.3"/><circle cx="161" cy="37" r="1.3"/><circle cx="46" cy="9" r="1.8"/><circle cx="325" cy="39" r="2.4"/><circle cx="278" cy="86" r="1.8"/><circle cx="363" cy="47" r="1.3"/><circle cx="349" cy="29" r="1.3"/><circle cx="216" cy="29" r="2.4"/><circle cx="328" cy="60" r="1.8"/><circle cx="99" cy="49" r="1.8"/><circle cx="306" cy="45" r="2.4"/><circle cx="290" cy="29" r="1.8"/><circle cx="56" cy="11" r="2.4"/><circle cx="122" cy="39" r="2.4"/></g>
+<path d="M0 118Q70 94 150 116T300 112T390 108V150H0Z" fill="#DCE8F2" fill-opacity=".55"/>
+<g transform="translate(62 106) scale(1)"><path d="M0 -62L18 -36H9L26 -12H15L33 14H-33L-15 -12H-26L-9 -36H-18Z" fill="#1F6B45"/><rect x="-5" y="14" width="10" height="10" fill="#6B4226"/><path d="M0 -74l3.5 8 8.5 1-6.500 5.500 2 8.500-7.500-4.500-7.500 4.500 2-8.500-6.500-5.500 8.500-1z" fill="#FFD76A"/><g fill="#FF6B5E"><circle cx="-6" cy="-38" r="3"/><circle cx="10" cy="-20" r="3"/><circle cx="-14" cy="2" r="3"/><circle cx="16" cy="4" r="3"/></g><g fill="#FFD76A"><circle cx="6" cy="-46" r="2.200"/><circle cx="-9" cy="-18" r="2.200"/><circle cx="4" cy="0" r="2.200"/></g></g><g transform="translate(120 118) scale(0.6)"><path d="M0 -62L18 -36H9L26 -12H15L33 14H-33L-15 -12H-26L-9 -36H-18Z" fill="#1F6B45"/><rect x="-5" y="14" width="10" height="10" fill="#6B4226"/><path d="M0 -74l3.5 8 8.5 1-6.500 5.500 2 8.500-7.500-4.500-7.500 4.500 2-8.500-6.500-5.500 8.500-1z" fill="#FFD76A"/><g fill="#FF6B5E"><circle cx="-6" cy="-38" r="3"/><circle cx="10" cy="-20" r="3"/><circle cx="-14" cy="2" r="3"/><circle cx="16" cy="4" r="3"/></g><g fill="#FFD76A"><circle cx="6" cy="-46" r="2.200"/><circle cx="-9" cy="-18" r="2.200"/><circle cx="4" cy="0" r="2.200"/></g></g><g transform="translate(358 108) scale(0.7)"><path d="M0 -62L18 -36H9L26 -12H15L33 14H-33L-15 -12H-26L-9 -36H-18Z" fill="#1F6B45"/><rect x="-5" y="14" width="10" height="10" fill="#6B4226"/><path d="M0 -74l3.5 8 8.5 1-6.500 5.500 2 8.500-7.500-4.500-7.500 4.500 2-8.500-6.500-5.500 8.500-1z" fill="#FFD76A"/><g fill="#FF6B5E"><circle cx="-6" cy="-38" r="3"/><circle cx="10" cy="-20" r="3"/><circle cx="-14" cy="2" r="3"/><circle cx="16" cy="4" r="3"/></g><g fill="#FFD76A"><circle cx="6" cy="-46" r="2.200"/><circle cx="-9" cy="-18" r="2.200"/><circle cx="4" cy="0" r="2.200"/></g></g><g transform="translate(270 100) scale(.95)"><g stroke="#E4573D" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-20 -4Q-46 -22 -58 4"/><path d="M-20 2Q-48 -6 -62 20"/><path d="M-18 8Q-40 8 -50 30"/><path d="M-12 12Q-26 18 -30 34"/><g transform="scale(-1 1)"><path d="M-20 -4Q-46 -22 -58 4"/><path d="M-20 2Q-48 -6 -62 20"/><path d="M-18 8Q-40 8 -50 30"/><path d="M-12 12Q-26 18 -30 34"/></g><path d="M-18 -8Q-34 -22 -28 -34M18 -8Q34 -22 28 -34"/></g><path d="M-38 -42q-4 16 12 14q8-4 4-14l-6 8zM38 -42q4 16-12 14q-8-4-4-14l6 8z" fill="#E4573D"/><ellipse rx="27" ry="18" fill="#F06A4C"/><g fill="#fff"><circle cx="-8" cy="-5" r="4.500"/><circle cx="8" cy="-5" r="4.500"/></g><g fill="#14213D"><circle cx="-8" cy="-5" r="2.200"/><circle cx="8" cy="-5" r="2.200"/></g><path d="M-7 6q7 5 14 0" stroke="#14213D" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M-20 -14Q-4 -42 24 -30L17 -16Z" fill="#C92F3C"/><rect x="-23" y="-19" width="44" height="7" rx="3.500" fill="#fff"/><circle cx="25" cy="-30" r="5.500" fill="#fff"/></g>
+<path d="M0 134Q80 122 170 134T390 130V150H0Z" style="fill:var(--bg)"/>
+</svg>`,
+    sea: `<svg viewBox="0 0 390 150" preserveAspectRatio="xMidYMax slice">
+<circle cx="280" cy="96" r="24" style="fill:var(--heroSun)"/>
+<path d="M0 100H390V150H0Z" fill="#14284B" fill-opacity=".45"/>
+<g stroke="#FFE3A8" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M255 106h50M265 113h30M272 120h16"/></g>
+<g style="fill:var(--heroInk)"><path d="M0 120Q50 92 110 118L130 132H0Z"/><path d="M52 104l5-52h14l5 52z"/><rect x="54" y="42" width="20" height="10" rx="2"/><path d="M54 42l10-10 10 10z"/></g>
+<rect x="60" y="44" width="8" height="6" fill="#FFD79A"/>
+<g fill="#fff" opacity=".75"><circle cx="150" cy="40" r="1.6"/><circle cx="200" cy="70" r="2"/><circle cx="330" cy="30" r="1.5"/><circle cx="350" cy="68" r="2"/><circle cx="110" cy="62" r="1.3"/><circle cx="240" cy="22" r="1.8"/></g>
+<path d="M0 134q24-8 48 0t49 0t49 0t48 0t49 0t49 0t49 0t49 0V150H0Z" style="fill:var(--bg)"/>
+</svg>`,
     hanok: `<svg viewBox="0 0 390 150" preserveAspectRatio="xMidYMax slice">
 <defs><radialGradient id="gl"><stop offset="0" style="stop-color:var(--heroSun);stop-opacity:.85"/><stop offset="1" style="stop-color:var(--heroSun);stop-opacity:0"/></radialGradient>
 <g id="hk"><path d="M0 40Q26 40 38 24H138Q150 40 176 40Q154 48 140 44H36Q22 48 0 40Z"/><rect x="34" y="19" width="108" height="5" rx="2.5"/><rect x="44" y="44" width="88" height="26"/><rect x="36" y="70" width="104" height="5"/></g>
@@ -418,7 +1159,7 @@ a{color:inherit;text-decoration:none}
       return '<div class="card fade"><div class="card-top">' + (r.rank ? '<span class="rk">' + esc(r.rank) + '</span>' : '') +
         '<div><div class="card-name">' + esc(r.name) + '</div><div class="card-meta">' + esc(catLabel(T.menuCats, r.cat)) + (r.meal ? ' · ' + esc(r.meal) : '') + '</div></div>' +
         (r.rating ? '<div class="rate">★ ' + Number(r.rating).toFixed(1) + '<small>구글 ' + Number(r.reviews || 0).toLocaleString() + '</small></div>' : '') + '</div>' +
-        '<dl class="kv">' + kv + '</dl>' + loc(r.map, r.addr) + '</div>';
+        '<dl class="kv">' + kv + (r.tel ? '<dt>전화</dt><dd><a href="tel:' + esc(r.tel) + '" style="color:var(--accent);font-weight:700">' + esc(r.tel) + '</a></dd>' : '') + '</dl>' + loc(r.map, r.addr) + '</div>';
     }).join('');
     return chips(T.menuCats, list, cur, 'food') + (body || '<div class="empty">아직 후보가 없어요<br>구글맵 조사 후 채웁니다</div>');
   }
@@ -479,7 +1220,7 @@ a{color:inherit;text-decoration:none}
 
   function render(){
     var fn = defs.filter(function(d){ return d[0] === S.tab; })[0][2];
-    $('view').innerHTML = fn() + '<div class="foot">' + esc(T.title) + ' · Travel Dashboard v3.2</div>';
+    $('view').innerHTML = fn() + '<div class="foot">' + esc(T.title) + ' · Travel Dashboard v3.7</div>';
     document.querySelectorAll('.tb').forEach(function(b){ b.classList.toggle('on', b.dataset.t === S.tab); });
   }
   var tt;
